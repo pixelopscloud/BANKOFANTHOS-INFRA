@@ -1,0 +1,35 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: bank-of-anthos
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - env: dev
+          - env: prod
+  template:
+    metadata:
+      name: 'bank-{{env}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/pixelopscloud/BANKOFANTHOS-INFRA.git
+        targetRevision: main
+        path: helm/bank-of-anthos
+        helm:
+          valueFiles:
+            - '../../environments/{{env}}/values.yaml'
+          parameters:
+            - name: global.registry
+              value: '__REGISTRY__'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'bank-{{env}}'
+      syncPolicy:
+        automated:
+          prune: true
+          selfHeal: true
+        syncOptions:
+          - CreateNamespace=true
