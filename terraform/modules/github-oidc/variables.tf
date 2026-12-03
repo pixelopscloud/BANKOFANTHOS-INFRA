@@ -9,3 +9,11 @@ variable "app_repo" {
 variable "ecr_repository_arns" {
   type = list(string)
 }
+
+variable "github_org_id" {
+  type = string
+}
+
+variable "app_repo_id" {
+  type = string
+}

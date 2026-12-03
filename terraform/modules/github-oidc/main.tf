@@ -17,7 +17,7 @@ resource "aws_iam_role" "app_ci" {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
         }
         StringLike = {
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_org}/${var.app_repo}:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:sub" = "repo:${var.github_org}@${var.github_org_id}/${var.app_repo}@${var.app_repo_id}:ref:refs/heads/main"
         }
       }
     }]
